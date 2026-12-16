@@ -1,15 +1,21 @@
+import os
 
+from dotenv import load_dotenv
 from selenium.webdriver import Remote, ChromeOptions
 from selenium.webdriver.chromium.remote_connection import ChromiumRemoteConnection
 from bs4 import BeautifulSoup
 
-SBR_WEBDRIVER = 'https://brd-customer-hl_aac85a9c-zone-scraping_browser1:lvz536s3rupm@brd.superproxy.io:9515'
+load_dotenv()
 
   
 import time
 def scrape_website(website):
+    sbr_webdriver = os.environ.get("SBR_WEBDRIVER")
+    if not sbr_webdriver:
+        raise RuntimeError("SBR_WEBDRIVER is not set. Copy .env.example to .env and fill it in.")
+
     print("Connecting to Scraping Browser...")
-    sbr_connection = ChromiumRemoteConnection(SBR_WEBDRIVER, "goog", "chrome")
+    sbr_connection = ChromiumRemoteConnection(sbr_webdriver, "goog", "chrome")
     with Remote(sbr_connection, options=ChromeOptions()) as driver:
         driver.get(website)
         print("Waiting captcha to solve...")

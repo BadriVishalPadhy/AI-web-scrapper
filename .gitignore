@@ -7,3 +7,4 @@ etc
 bin
 __pycache__
 lib/python3.13/
+.env
